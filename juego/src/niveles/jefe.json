@@ -1,0 +1,29 @@
+{
+  "id": 4,
+  "nombre": "MISIÓN FINAL: EL LODO",
+  "subtitulo": "Cámara del núcleo — Amenaza Nivel Alfa",
+  "tema": "jefe",
+  "tamTile": 16,
+  "briefing": {
+    "expresion": "sorprendido",
+    "lineas": [
+      "¡Alerta roja, Agente Gota! El Lodo bloquea la válvula directa hacia nuestra purificadora.",
+      "Tiene 3 fases: primero lanza lodo, luego salta e invoca microplásticos, y al final ataca en abanico.",
+      "¡Dispara chorros sin parar, usa las plataformas laterales y purifícalo por completo!"
+    ]
+  },
+  "mapa": [
+    "########################",
+    "#......................#",
+    "#......................#",
+    "#..........G...........#",
+    "#.........===..........#",
+    "#......................#",
+    "#..===..........===....#",
+    "#......................#",
+    "#......F...............#",
+    "#..P..............J....#",
+    "########################",
+    "########################"
+  ]
+}

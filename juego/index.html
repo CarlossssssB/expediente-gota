@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A1320" />
+  <title>Operación Cristalina — Código Gota</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+  <main id="marco-juego" class="marco-juego" aria-label="Videojuego Operación Cristalina">
+    <!-- Barra superior táctica compacta para acciones rápidas en pantalla -->
+    <header class="barra-superior">
+      <div class="marca-expediente">
+        <span class="etiqueta-clave">EXP. 04</span>
+        <span class="titulo-barra">OPERACIÓN CRISTALINA</span>
+      </div>
+      <div class="acciones-barra">
+        <button id="btn-reducir-mov" class="btn-tactico" type="button" aria-pressed="false" title="Reducir movimiento">
+          MOV: ON
+        </button>
+        <button id="btn-audio" class="btn-tactico" type="button" aria-pressed="false" title="Silenciar o activar audio (M)">
+          AUDIO: ON
+        </button>
+        <button id="btn-pausa" class="btn-tactico" type="button" title="Pausar juego (Esc)">
+          PAUSA
+        </button>
+      </div>
+    </header>
+
+    <!-- Lienzo principal en resolución pixel-art 320x180 -->
+    <section class="contenedor-canvas">
+      <canvas id="lienzo-juego" width="320" height="180"></canvas>
+    </section>
+
+    <!-- Controles táctiles multi-touch para dispositivos móviles (vertical y horizontal) -->
+    <section id="controles-tactiles" class="controles-tactiles" aria-label="Controles táctiles">
+      <div class="grupo-izquierda">
+        <button class="btn-pad" data-accion="izquierda" type="button" aria-label="Mover a la izquierda">◀</button>
+        <button class="btn-pad" data-accion="derecha" type="button" aria-label="Mover a la derecha">▶</button>
+      </div>
+      <div class="grupo-centro">
+        <button id="btn-tactil-accion" class="btn-pad btn-start-movil" data-accion="confirmar" type="button" aria-label="Iniciar o continuar">
+          START
+        </button>
+      </div>
+      <div class="grupo-derecha">
+        <button class="btn-pad btn-chorro" data-accion="disparar" type="button" aria-label="Disparar chorro">
+          CHORRO
+        </button>
+        <button class="btn-pad btn-saltar" data-accion="saltar" type="button" aria-label="Saltar">
+          SALTAR
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+/* ==========================================================================
+   Estilos tácticos y responsivos para "Operación Cristalina" — Código Gota
+   Soporta orientación vertical y horizontal en móvil, además de escritorio.
+   ========================================================================== */
+
+:root {
+  --tinta-oscura: #0a1320;
+  --fondo-tactico: #111b2b;
+  --panel-tactico: #19263b;
+  --borde-tactico: #2c4364;
+  --cian-gota: #22c3ec;
+  --brillo-gota: #6ff0ff;
+  --amarillo-insignia: #ffd23f;
+  --rosa-garrafon: #ff5fa8;
+  --papel-manila: #e8d5a7;
+  --texto-claro: #eef7ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--tinta-oscura);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(34, 195, 236, 0.08), transparent 45%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 24px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 24px
+    );
+  color: var(--texto-claro);
+  font-family: "Courier New", Courier, monospace;
+  touch-action: none;
+}
+
+.marco-juego {
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: env(safe-area-inset-top, 6px) env(safe-area-inset-right, 8px)
+    env(safe-area-inset-bottom, 8px) env(safe-area-inset-left, 8px);
+  gap: 6px;
+}
+
+/* Barra superior estilo expediente clasificado */
+.barra-superior {
+  width: 100%;
+  max-width: 1040px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: rgba(25, 38, 59, 0.92);
+  border: 2px solid var(--borde-tactico);
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.marca-expediente {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.etiqueta-clave {
+  background: var(--amarillo-insignia);
+  color: var(--tinta-oscura);
+  font-weight: bold;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.titulo-barra {
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--brillo-gota);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.acciones-barra {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-tactico {
+  background: var(--fondo-tactico);
+  color: var(--texto-claro);
+  border: 2px solid var(--borde-tactico);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-tactico:hover,
+.btn-tactico:focus-visible {
+  border-color: var(--cian-gota);
+  outline: none;
+}
+
+.btn-tactico[aria-pressed="true"] {
+  background: var(--amarillo-insignia);
+  color: var(--tinta-oscura);
+  border-color: var(--amarillo-insignia);
+}
+
+/* Contenedor del Canvas con relación 16:9 y pixel art nítido */
+.contenedor-canvas {
+  width: 100%;
+  max-width: 1040px;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  /* El contenedor mide el espacio libre para que el lienzo crezca hasta llenarlo */
+  container-type: size;
+}
+
+#lienzo-juego {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  /* Escala el 320x180 nativo al mayor tamaño que quepa, sin deformarlo */
+  width: min(100cqw, calc(100cqh * 16 / 9));
+  height: auto;
+  background: #0d1b2a;
+  border: 3px solid var(--borde-tactico);
+  border-radius: 6px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  image-rendering: -moz-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* En escritorio o pantallas grandes con mouse, ocultamos los pads táctiles salvo pantalla táctil */
+.controles-tactiles {
+  width: 100%;
+  max-width: 1040px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 4px 2px;
+  flex-shrink: 0;
+}
+
+.grupo-izquierda,
+.grupo-derecha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.grupo-centro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-pad {
+  min-width: 56px;
+  min-height: 52px;
+  padding: 0 12px;
+  background: rgba(25, 38, 59, 0.9);
+  color: var(--texto-claro);
+  border: 2px solid var(--cian-gota);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 0 rgba(10, 19, 32, 0.85);
+}
+
+.btn-pad.activo,
+.btn-pad:active {
+  transform: translateY(2px);
+  background: rgba(34, 195, 236, 0.35);
+  box-shadow: 0 2px 0 rgba(10, 19, 32, 0.85);
+}
+
+.btn-saltar {
+  border-color: var(--amarillo-insignia);
+  color: var(--amarillo-insignia);
+  min-width: 72px;
+}
+
+.btn-chorro {
+  border-color: var(--brillo-gota);
+  color: var(--brillo-gota);
+  min-width: 72px;
+}
+
+.btn-start-movil {
+  min-height: 40px;
+  min-width: 74px;
+  font-size: 11px;
+  border-color: var(--rosa-garrafon);
+  color: var(--rosa-garrafon);
+}
+
+/* Activación automática en pantallas táctiles o angostas */
+@media (hover: none) and (pointer: coarse) {
+  .controles-tactiles {
+    display: flex;
+  }
+}
+
+/* En móvil VERTICAL: el lienzo arriba y los pads cómodos abajo sin tapar nada */
+@media (orientation: portrait) and (max-width: 900px) {
+  .marco-juego {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .titulo-barra {
+    font-size: 11px;
+  }
+
+  .contenedor-canvas {
+    flex: 0 1 auto;
+    width: 100%;
+    container-type: normal;
+  }
+
+  #lienzo-juego {
+    width: 100%;
+    height: auto;
+  }
+
+  .controles-tactiles {
+    margin-top: auto;
+    padding-bottom: 12px;
+  }
+
+  .btn-pad {
+    min-width: 58px;
+    min-height: 58px;
+  }
+
+  .btn-saltar,
+  .btn-chorro {
+    min-width: 74px;
+  }
+}
+
+/* En móvil HORIZONTAL (landscape): el canvas ocupa todo el centro y los controles flotan en las esquinas inferiores */
+@media (orientation: landscape) and (max-height: 540px) {
+  .marco-juego {
+    padding: 4px 8px;
+    gap: 4px;
+  }
+
+  .barra-superior {
+    padding: 3px 8px;
+  }
+
+  .btn-tactico {
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+
+  .controles-tactiles {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    max-width: none;
+    padding: 0 12px;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .controles-tactiles .btn-pad {
+    pointer-events: auto;
+    opacity: 0.72;
+    min-width: 50px;
+    min-height: 46px;
+    font-size: 12px;
+  }
+
+  .controles-tactiles .btn-saltar,
+  .controles-tactiles .btn-chorro {
+    min-width: 64px;
+  }
+}
+
+/* Modo reducir movimiento solicitado por el usuario */
+body.reducir-movimiento * {
+  transition: none !important;
+  animation: none !important;
+}

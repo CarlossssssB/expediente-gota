@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Código Gota · Expediente de Carlos Antonio Soltero Benitez</title>
+<meta name="description" content="Portafolio de Carlos Antonio Soltero Benitez, estudiante de TSU en Desarrollo de Software Multiplataforma en Tijuana: sistemas en Python, bases de datos, sitios web e infraestructura Linux.">
+<meta property="og:title" content="Código Gota · Expediente de agente">
+<meta property="og:description" content="Desarrollo de software multiplataforma: Python, MySQL, web, Linux y 3D.">
+<meta property="og:image" content="img/perfil.png">
+<meta name="theme-color" content="#16180f">
+<link rel="icon" href="img/perfil.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<!-- Mascota: Agente Gota (original) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gotaCuerpo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6ff0ff"/><stop offset=".55" stop-color="#22c3ec"/><stop offset="1" stop-color="#1287c4"/>
+    </linearGradient>
+    <clipPath id="gotaClip"><path d="M540 160 C578 300 800 430 800 650 A260 260 0 0 1 280 650 C280 430 502 300 540 160Z"/></clipPath>
+  </defs>
+  <symbol id="gota" viewBox="250 140 600 820">
+    <path d="M808 672 c30 10 30 40 0 46 c-30 6 -30 36 0 46 c30 10 30 40 0 46 c-30 6 -30 36 0 46 q-20 40 -60 70" fill="none" stroke="#0a1320" stroke-width="12" stroke-linecap="round"/>
+    <path d="M540 160 C578 300 800 430 800 650 A260 260 0 0 1 280 650 C280 430 502 300 540 160Z" fill="url(#gotaCuerpo)"/>
+    <g clip-path="url(#gotaClip)">
+      <path d="M610 200 C700 360 860 470 830 700 C810 860 700 930 600 930 C760 820 770 560 610 200Z" fill="#0b4f86" opacity=".28"/>
+      <ellipse cx="395" cy="520" rx="34" ry="90" fill="#fff" opacity=".55" transform="rotate(24 395 520)"/>
+      <circle cx="430" cy="430" r="16" fill="#fff" opacity=".6"/>
+    </g>
+    <path d="M540 160 C578 300 800 430 800 650 A260 260 0 0 1 280 650 C280 430 502 300 540 160Z" fill="none" stroke="#0a1320" stroke-width="18" stroke-linejoin="round"/>
+    <ellipse cx="380" cy="720" rx="38" ry="20" fill="#ff7aa8" opacity=".75"/>
+    <ellipse cx="700" cy="720" rx="38" ry="20" fill="#ff7aa8" opacity=".75"/>
+    <path d="M296 600 L356 596 M724 596 L784 600" stroke="#0a1320" stroke-width="16" stroke-linecap="round"/>
+    <path d="M352 585 h150 a14 14 0 0 1 14 14 v20 a70 70 0 0 1 -70 70 h-40 a68 68 0 0 1 -68 -68 v-22 a14 14 0 0 1 14 -14Z" fill="#0a1320"/>
+    <path d="M578 585 h150 a14 14 0 0 1 14 14 v22 a68 68 0 0 1 -68 68 h-40 a70 70 0 0 1 -70 -70 v-20 a14 14 0 0 1 14 -14Z" fill="#0a1320"/>
+    <path d="M392 664 l46 -52 M618 664 l46 -52" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".7"/>
+    <path d="M516 610 q24 -14 48 0" fill="none" stroke="#0a1320" stroke-width="14" stroke-linecap="round"/>
+    <path d="M478 772 Q548 812 618 752 M610 742 l18 14" fill="none" stroke="#0a1320" stroke-width="15" stroke-linecap="round"/>
+    <ellipse cx="800" cy="660" rx="22" ry="30" fill="#0a1320"/>
+    <ellipse cx="794" cy="650" rx="6" ry="9" fill="#5fd8f5"/>
+    <g transform="translate(540 860)">
+      <rect x="-78" y="-40" width="156" height="80" rx="16" fill="#ffd23f" stroke="#0a1320" stroke-width="12"/>
+      <path d="M-38 -16 l-22 16 l22 16 M38 -16 l22 16 l-22 16 M10 -22 l-20 44" fill="none" stroke="#0a1320" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+</svg>
+
+<svg class="topo-fondo" id="topo" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="#inicio" aria-label="Código Gota, ir al inicio">
+      <svg class="marca-gota" aria-hidden="true"><use href="#gota"/></svg>
+      <span>Código Gota</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">
+      <span class="menu-ico" aria-hidden="true"></span><span class="sr">Abrir menú</span>
+    </button>
+    <nav id="menu" class="menu" aria-label="Secciones">
+      <a href="#agente">Agente</a>
+      <a href="#misiones">Misiones</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- PORTADA -->
+  <section class="portada" id="inicio" aria-labelledby="nombre">
+    <div class="portada-in">
+      <div class="carpeta">
+        <span class="pestana">EXP. CG-2026</span>
+        <div class="hoja">
+          <p class="encabezado">Expediente de agente · Nivel de acceso: público</p>
+          <h1 id="nombre">Carlos Antonio<br>Soltero Benitez</h1>
+          <dl class="ficha">
+            <div><dt>Nombre clave</dt><dd>Agente Gota</dd></div>
+            <div><dt>Especialidad</dt><dd>Desarrollo de Software Multiplataforma</dd></div>
+            <div><dt>Formación</dt><dd>TSU · Universidad Tecnológica de Tijuana</dd></div>
+            <div><dt>Base</dt><dd>Tijuana, Baja California</dd></div>
+          </dl>
+          <p class="resumen">Construyo software de punta a punta: el modelo de datos, la lógica, la interfaz y, cuando hace falta, el personaje que le da identidad.</p>
+          <div class="acciones">
+            <a class="btn btn-primario" href="#misiones">Abrir misiones</a>
+            <a class="btn btn-fantasma" href="#contacto">Contacto</a>
+          </div>
+          <span class="sello" aria-hidden="true">CLASIFICADO</span>
+        </div>
+      </div>
+      <figure class="polaroid">
+        <span class="clip" aria-hidden="true"></span>
+        <div class="foto"><svg role="img" aria-label="Agente Gota, la mascota de Código Gota"><use href="#gota"/></svg></div>
+        <figcaption>agente gota</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- AGENTE / SOBRE MÍ -->
+  <section class="seccion" id="agente" aria-labelledby="t-agente">
+    <div class="contenedor">
+      <p class="kicker">Informe del agente</p>
+      <h2 id="t-agente">Sobre mí</h2>
+      <div class="agente">
+        <div class="papel informe">
+          <p>Soy estudiante de TSU en <strong>Desarrollo de Software Multiplataforma</strong> en la Universidad Tecnológica de Tijuana. Me gusta entender un problema completo y resolverlo en todas sus capas: desde las tablas de la base de datos hasta lo que ve la persona en la pantalla.</p>
+          <p>Además de estudiar, tengo una purificadora de agua. De ahí sale la gota de mi marca: <strong>Código Gota</strong>, código limpio como el agua.</p>
+          <h3>Intereses</h3>
+          <ul class="etiquetas">
+            <li>Desarrollo web</li><li>Bases de datos</li><li>Linux y redes</li><li>Modelado 3D</li><li>Videojuegos indie</li>
+          </ul>
+        </div>
+        <div class="papel equipo">
+          <h3>Equipo asignado</h3>
+          <dl class="arsenal">
+            <div><dt>Lenguajes</dt><dd><span>Python</span><span>SQL</span><span>HTML</span><span>CSS</span></dd></div>
+            <div><dt>Datos</dt><dd><span>MySQL</span><span>Modelo relacional (3FN)</span></dd></div>
+            <div><dt>Web</dt><dd><span>WordPress</span><span>Elementor</span><span>WooCommerce</span></dd></div>
+            <div><dt>Infraestructura</dt><dd><span>CentOS 9</span><span>VMware</span><span>VLANs</span><span>X2Go</span></dd></div>
+            <div><dt>Diseño y 3D</dt><dd><span>Figma</span><span>Blender</span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISIONES -->
+  <section class="seccion" id="misiones" aria-labelledby="t-misiones">
+    <div class="contenedor">
+      <p class="kicker">Archivo de operaciones</p>
+      <h2 id="t-misiones">Misiones</h2>
+      <p class="intro">Cada proyecto está contado como un informe: el objetivo (el problema), la operación (lo que hice) y el resultado. La etiqueta de cada misión indica si es un proyecto real, académico o en equipo.</p>
+
+      <!-- MISIÓN 01 -->
+      <article class="mision" id="mision-garrafon" aria-labelledby="m1">
+        <header class="mision-cab">
+          <span class="num">Misión 01</span>
+          <h3 id="m1">Operación Garrafón</h3>
+          <span class="clasif real">Proyecto real · negocio propio</span>
+        </header>
+        <div class="mision-cuerpo">
+          <div class="informe-mision">
+            <h4>Objetivo</h4>
+            <p>Darle a mi purificadora una cara reconocible: un personaje amigable que la gente asocie con agua limpia y confianza.</p>
+            <h4>Operación</h4>
+            <p>Diseñé un garrafón rosa con personalidad y su hoja de personaje: vistas frontal, trasera y laterales, cuatro expresiones (feliz, guiño, sorprendido y risueño), modelo 3D con su malla y una versión en pixel art para stickers y redes.</p>
+            <h4>Resultado</h4>
+            <p>Una mascota lista para usarse en stickers, redes sociales y empaques, con versiones en 3D y pixel art. Ya la uso en la publicidad de mi purificadora.</p>
+            <ul class="etiquetas"><li>Blender</li><li>Diseño de personaje</li><li>Modelado 3D</li><li>Pixel art</li></ul>
+            <a class="enlace-campo" href="https://www.instagram.com/aguainmaculadatjbc/" target="_blank" rel="noopener">Ver la mascota en acción · @aguainmaculadatjbc</a>
+          </div>
+          <div class="galeria g-garrafon">
+            <button class="foto-btn ancho" data-full="img/garrafon-vistas.jpg"><img src="img/garrafon-vistas.jpg" width="1157" height="585" loading="lazy" alt="Hoja de personaje del garrafón rosa: pose principal y vistas frontal, trasera, izquierda y derecha"></button>
+            <button class="foto-btn ancho" data-full="img/garrafon-expresiones.jpg"><img src="img/garrafon-expresiones.jpg" width="1157" height="325" loading="lazy" alt="Cuatro expresiones del garrafón: feliz, guiño, sorprendido y risueño"></button>
+            <button class="foto-btn" data-full="img/garrafon-wireframe.jpg"><img src="img/garrafon-wireframe.jpg" width="337" height="335" loading="lazy" alt="Malla del modelo 3D del garrafón"></button>
+            <button class="foto-btn oscuro" data-full="img/garrafon-pixel.jpg"><img src="img/garrafon-pixel.jpg" width="1254" height="1254" loading="lazy" alt="Versión en pixel art del garrafón saludando"></button>
+          </div>
+        </div>
+      </article>
+
+      <!-- MISIÓN 02 -->
+      <article class="mision" id="mision-museo" aria-labelledby="m2">
+        <header class="mision-cab">
+          <span class="num">Misión 02</span>
+          <h3 id="m2">Operación Museo</h3>
+          <span class="clasif academico">Proyecto académico</span>
+        </header>
+        <div class="mision-cuerpo">
+          <div class="informe-mision">
+            <h4>Objetivo</h4>
+            <p>Gestionar la venta de boletos y las visitas guiadas de tres museos de Tijuana, con seguimiento por folio y un panel de administración protegido.</p>
+            <h4>Operación</h4>
+            <ul class="lista">
+              <li>Sistema de consola en Python: compra de boletos, solicitud de visitas guiadas, consulta de estatus por folio único y un panel para aceptar, rechazar, cancelar o terminar solicitudes.</li>
+              <li>Validaciones de teléfono, correo, fechas (máximo 90 días de anticipación), horarios que respetan el cierre de cada museo y límites de cupo por grupo.</li>
+              <li>Servidor CentOS 9 en VMware. El acceso de administrador se valida contra usuarios de Linux de los grupos autorizados.</li>
+              <li>Red con switches y VLANs entre dos laptops, e interfaz gráfica remota con X2Go.</li>
+            </ul>
+            <h4>Resultado</h4>
+            <p>El sistema corre en el servidor CentOS y se opera de forma remota desde otra laptop de la red.</p>
+            <ul class="etiquetas"><li>Python</li><li>CentOS 9</li><li>VMware</li><li>VLANs</li><li>X2Go</li></ul>
+          </div>
+          <div class="evidencia">
+            <figure class="terminal" aria-label="Recreación de la terminal del sistema de museos">
+              <div class="term-barra"><span></span><span></span><span></span><b>agente@centos-museos: ~</b></div>
+              <pre class="term-texto" id="terminal" tabindex="0"></pre>
+              <figcaption>Recreación de referencia con datos de prueba. No es una captura del servidor real.</figcaption>
+            </figure>
+            <figure class="red">
+              <svg viewBox="0 0 640 230" role="img" aria-labelledby="red-t">
+                <title id="red-t">Diagrama de red: una laptop con VMware y CentOS 9, conectada por switches con VLANs a otra laptop que usa X2Go</title>
+                <g class="nodo"><rect x="10" y="40" width="190" height="150" rx="10"/><text x="105" y="70" class="n-t">Laptop A</text><text x="105" y="98">VMware</text><text x="105" y="120">CentOS 9</text><text x="105" y="142">Sistema de museos</text><text x="105" y="164">visitas.txt</text></g>
+                <g class="nodo sw"><rect x="235" y="80" width="170" height="70" rx="10"/><text x="320" y="110" class="n-t">Switches</text><text x="320" y="132">VLANs</text></g>
+                <g class="nodo"><rect x="440" y="40" width="190" height="150" rx="10"/><text x="535" y="70" class="n-t">Laptop B</text><text x="535" y="98">Cliente X2Go</text><text x="535" y="120">Escritorio remoto</text><text x="535" y="142">del servidor</text></g>
+                <path class="cable" d="M200 115 H235 M405 115 H440"/>
+              </svg>
+              <figcaption>Topología del laboratorio</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- MISIÓN 03 -->
+      <article class="mision" id="mision-lowkey" aria-labelledby="m3">
+        <header class="mision-cab">
+          <span class="num">Misión 03</span>
+          <h3 id="m3">Operación LowKey</h3>
+          <span class="clasif equipo">Proyecto académico en equipo de 4</span>
+        </header>
+        <div class="mision-cuerpo">
+          <div class="informe-mision">
+            <h4>Objetivo</h4>
+            <p>Una cerrajería de la Zona Este de Tijuana llevaba todo en una libreta y en WhatsApp. Del otro lado, quien se queda sin llave de noche no encuentra precios, tiempos ni un negocio confiable. Había que diseñar para el peor momento del usuario.</p>
+            <h4>Operación</h4>
+            <ul class="lista">
+              <li>Sitio público en WordPress, Elementor y WooCommerce: servicios, tienda, contacto, preguntas frecuentes, verificador de cobertura por colonia, login propio y una 404 con mascota.</li>
+              <li>Mascota 3D con model-viewer, que se gira con el dedo y se coloca en el espacio con realidad aumentada en celulares compatibles.</li>
+              <li>Modelo de datos de 16 tablas en tercera forma normal y una app de consola en Python con MySQL para clientes, agenda, servicios, pagos, personal e inventario de llaves.</li>
+              <li>Mobile first verificado en 5 anchos y contraste auditado con WCAG 2.1: el botón principal pasó de 2.8:1 a 6.2:1.</li>
+            </ul>
+            <p class="rol"><b>Mi rol:</b> diseño de interfaz, arquitectura de la información y construcción del sitio.</p>
+            <h4>Resultado</h4>
+            <div class="metricas" aria-label="Resultados de PageSpeed Insights en móvil">
+              <div><b>77</b><span>Rendimiento</span></div>
+              <div><b>93</b><span>Accesibilidad</span></div>
+              <div><b>100</b><span>Buenas prácticas</span></div>
+              <div><b>100</b><span>SEO</span></div>
+            </div>
+            <p class="nota">Prototipo funcional académico: el carrito registra pedidos pero no cobra, y las reseñas son de ejemplo.</p>
+            <ul class="etiquetas"><li>WordPress</li><li>Elementor</li><li>WooCommerce</li><li>Python</li><li>MySQL</li><li>model-viewer</li></ul>
+          </div>
+          <div class="galeria g-lowkey">
+            <div class="dispositivos">
+              <button class="foto-btn laptop" data-full="img/lowkey-home.jpg"><img src="img/lowkey-home.jpg" width="1440" height="900" loading="lazy" alt="Página de inicio de LowKey en escritorio"></button>
+              <button class="foto-btn celular" data-full="img/lowkey-movil.jpg"><img src="img/lowkey-movil.jpg" width="780" height="1620" loading="lazy" alt="Página de inicio de LowKey en celular"></button>
+            </div>
+            <button class="foto-btn" data-full="img/lowkey-3d.jpg"><img src="img/lowkey-3d.jpg" width="1440" height="900" loading="lazy" alt="Sección de servicios con el visor 3D de la mascota"></button>
+            <button class="foto-btn" data-full="img/lowkey-404.jpg"><img src="img/lowkey-404.jpg" width="1440" height="900" loading="lazy" alt="Página 404 ilustrada con la mascota de LowKey"></button>
+            <button class="foto-btn" data-full="img/lowkey-tienda.jpg"><img src="img/lowkey-tienda.jpg" width="1440" height="900" loading="lazy" alt="Tienda en línea de LowKey con sus productos"></button>
+            <button class="foto-btn" data-full="img/lowkey-login.jpg"><img src="img/lowkey-login.jpg" width="1440" height="900" loading="lazy" alt="Pantalla de inicio de sesión propia con la mascota de LowKey"></button>
+          </div>
+        </div>
+      </article>
+
+      <!-- MISIÓN 04 -->
+      <article class="mision" id="mision-cristalina" aria-labelledby="m4">
+        <header class="mision-cab">
+          <span class="num">Misión 04</span>
+          <h3 id="m4">Operación Cristalina</h3>
+          <span class="clasif pendiente">Proyecto ficticio · prototipo escalable</span>
+        </header>
+        <div class="mision-cuerpo">
+          <div class="informe-mision">
+            <h4>Objetivo</h4>
+            <p>Construir una base reutilizable para crear videojuegos 2D de plataformas que corran directo en el navegador. La Agente Gota y el Garrafón son los protagonistas de prueba.</p>
+            <h4>Operación</h4>
+            <ul class="lista">
+              <li>Motor propio en JavaScript y Canvas 2D, con paso fijo a 60 FPS para que el salto se sienta igual en cualquier monitor.</li>
+              <li>Niveles definidos en archivos JSON: agregar un nivel nuevo es agregar un archivo, sin tocar la lógica.</li>
+              <li>Escenas separadas (inicio, briefing, nivel, pausa y final) que se pueden reutilizar en otros juegos.</li>
+              <li>Personajes en pixel art dibujados en código, sonidos sintetizados con Web Audio API y controles táctiles para celular.</li>
+            </ul>
+            <h4>Resultado</h4>
+            <p>Un prototipo jugable que sirve de punto de partida para futuros juegos del mismo estilo: cambiar personajes, niveles y enemigos sin rehacer el motor.</p>
+            <ul class="etiquetas"><li>JavaScript</li><li>Canvas 2D</li><li>Web Audio API</li><li>JSON</li><li>Pixel art</li></ul>
+            <a class="btn btn-primario jugar" href="juego/index.html" target="_blank" rel="noopener">Jugar en pantalla completa</a>
+          </div>
+          <div class="evidencia">
+            <figure class="consola">
+              <iframe src="juego/index.html" title="Operación Cristalina, prototipo jugable" loading="lazy"></iframe>
+              <figcaption>Haz clic en el juego y presiona Enter. Controles: WASD o flechas, Espacio para saltar y J para disparar.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="seccion" id="contacto" aria-labelledby="t-contacto">
+    <div class="contenedor">
+      <div class="papel contacto">
+        <svg class="contacto-gota" aria-hidden="true"><use href="#gota"/></svg>
+        <div>
+          <p class="kicker">Canal seguro</p>
+          <h2 id="t-contacto">¿Tienes una misión? Trabajemos juntos</h2>
+          <p>Gracias por revisar el expediente. Si te interesa mi trabajo o quieres platicar de un proyecto, escríbeme.</p>
+          <ul class="canales">
+            <li><a href="https://www.instagram.com/codigogotaa/" target="_blank" rel="noopener"><b>Instagram</b><span>@codigogotaa</span></a></li>
+            <!-- PENDIENTE: agrega aquí GitHub, LinkedIn y el correo de Código Gota cuando los tengas -->
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p>© <span id="anio">2026</span> Carlos Antonio Soltero Benitez · Código Gota</p>
+    <p>Fin del expediente.</p>
+  </div>
+</footer>
+
+<dialog class="visor" id="visor" aria-label="Imagen ampliada">
+  <button class="visor-cerrar" id="visorCerrar" aria-label="Cerrar imagen">×</button>
+  <img id="visorImg" alt="">
+</dialog>
+
+<script src="js/main.js"></script>
+</body>
+</html>
