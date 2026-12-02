@@ -1,32 +1,32 @@
-# Código Gota · Portafolio
+# Código Gota · Portfolio
 
-Portafolio de Carlos Antonio Soltero Benitez (TSU en Desarrollo de Software Multiplataforma, UT Tijuana).
-Sitio estático: HTML, CSS y JavaScript, sin dependencias ni build.
+Portfolio of Carlos Antonio Soltero Benitez (Multiplatform Software Development, Universidad Tecnológica de Tijuana).
+Static site: HTML, CSS and JavaScript, with no dependencies and no build step.
 
-## Estructura
+## Structure
 
 ```
-index.html      Portada, Sobre mí, Misiones y Contacto
-css/estilos.css Estilos (expediente táctico, responsive)
-js/main.js      Menú móvil, curvas de nivel, terminal recreada y visor de imágenes
-img/            Imágenes optimizadas de los proyectos y foto de perfil
+index.html      Cover, About me, Missions and Contact
+css/estilos.css Styles (tactical case-file look, responsive)
+js/main.js      Mobile menu, contour lines, recreated terminal and image viewer
+img/            Optimized project images and profile picture
+juego/          Operation Cristalina, the playable game prototype (in Spanish)
 ```
 
-## Verlo en tu computadora
+## Run it locally
 
 ```
 py -m http.server 5520 --directory .
 ```
 
-Luego abre http://localhost:5520
+Then open http://localhost:5520
 
-## Publicar en GitHub Pages
+## GitHub Pages
 
-Publicado en https://carlossssssb.github.io/expediente-gota/ desde la rama `main`, carpeta `/ (root)`.
-Cada `git push` a `main` actualiza el sitio en uno o dos minutos.
+Live at https://carlossssssb.github.io/expediente-gota/ from the `main` branch, `/ (root)` folder.
+Every `git push` to `main` updates the site within a minute or two.
 
-## Pendientes
+## To do
 
-- Agregar GitHub, LinkedIn y correo de Código Gota en la sección Contacto (busca `PENDIENTE` en `index.html`).
-- `juego/` es una copia del proyecto del juego. Si cambias el juego original, vuelve a copiarlo aquí.
-- Jugar el juego completo (los 3 sectores y el jefe) y probarlo en celular antes de publicarlo.
+- Add GitHub, LinkedIn and the Código Gota email to the Contact section (search for `TODO` in `index.html`).
+- `juego/` is a copy of the game project. If you change the original game, copy it here again.
